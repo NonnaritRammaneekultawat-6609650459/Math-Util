@@ -1,5 +1,5 @@
 /********
- * Basic math utility functionss.
+ * Basic math utility functions.
  **********/
 
 /**
