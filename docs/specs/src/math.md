@@ -1,4 +1,4 @@
-#Specification: src/math.js
+Specification: src/math.js
 
 Generate exactly seven top-level Jest tests. Do not use test.each or it.each. Use the requirement ID in each test name. Import the exported functions from src/math.js.
 
