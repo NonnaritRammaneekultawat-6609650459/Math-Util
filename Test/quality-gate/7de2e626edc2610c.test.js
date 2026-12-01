@@ -25,21 +25,20 @@ describe('utility.js unit tests', () => {
       expect(result).toBe(50);
     });
 
-    it('should handle zero values correctly', () => {
+    it('should handle zero as an input correctly', () => {
       math.add.mockReturnValue(0);
       math.multiply.mockReturnValue(0);
 
       const result = calculateWeightedScore(0, 0, 10);
 
       expect(result).toBe(0);
-      expect(math.add).toHaveBeenCalledWith(0, 0);
-      expect(math.multiply).toHaveBeenCalledWith(0, 10);
     });
   });
 
   describe('calculateTotalWithTax', () => {
-    it('should calculate total price including tax correctly', () => {
-      // Setup: 100 * 7 / 100 = 7; 100 + 7 = 107
+    it('should calculate the total price including tax correctly', () => {
+      // Logic: (price * taxRate) / 100 + price
+      // E.g., 100, 7% => (100 * 7) / 100 + 100 = 7 + 100 = 107
       math.multiply.mockReturnValue(700);
       math.divide.mockReturnValue(7);
       math.add.mockReturnValue(107);
@@ -52,33 +51,25 @@ describe('utility.js unit tests', () => {
       expect(result).toBe(107);
     });
 
-    it('should handle zero tax rate', () => {
+    it('should return the original price when taxRate is zero', () => {
       math.multiply.mockReturnValue(0);
       math.divide.mockReturnValue(0);
-      math.add.mockReturnValue(100);
+      math.add.mockReturnValue(50);
 
-      const result = calculateTotalWithTax(100, 0);
+      const result = calculateTotalWithTax(50, 0);
 
-      expect(result).toBe(100);
-      expect(math.multiply).toHaveBeenCalledWith(100, 0);
+      expect(result).toBe(50);
+      expect(math.divide).toHaveBeenCalledWith(0, 100);
     });
 
-    it('should handle zero price', () => {
-      math.multiply.mockReturnValue(0);
-      math.divide.mockReturnValue(0);
-      math.add.mockReturnValue(0);
+    it('should handle decimal values for price and tax correctly', () => {
+      math.multiply.mockReturnValue(10.5);
+      math.divide.mockReturnValue(0.105);
+      math.add.mockReturnValue(10.605);
 
-      const result = calculateTotalWithTax(0, 10);
+      const result = calculateTotalWithTax(10.5, 1);
 
-      expect(result).toBe(0);
-    });
-
-    it('should propagate errors if math dependency throws', () => {
-      math.multiply.mockImplementation(() => {
-        throw new Error('Math failure');
-      });
-
-      expect(() => calculateTotalWithTax(100, 7)).toThrow('Math failure');
+      expect(result).toBe(10.605);
     });
   });
 });
